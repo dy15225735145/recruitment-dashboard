@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>招聘与合作可视化面板</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  background: #0b1220;
+  color: #e5e7eb;
+}
+a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+a:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #1f2937;
+  background: radial-gradient(circle at top left,#1d4ed8 0,#020617 45%,#020617 100%);
+}
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+}
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid rgba(148,163,184,0.5);
+  background: linear-gradient(to bottom right,rgba(15,23,42,0.9),rgba(15,23,42,0.6));
+  color: #e5e7eb;
+}
+main {
+  flex: 1;
+  padding: 20px;
+}
+.main-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+  gap: 20px;
+  align-items: flex-start;
+}
+.panel {
+  background: radial-gradient(circle at top,rgba(30,64,175,0.4),rgba(15,23,42,1));
+  border-radius: 16px;
+  padding: 16px 16px 18px;
+  border: 1px solid rgba(31,41,55,0.9);
+  box-shadow: 0 20px 40px rgba(15,23,42,0.9);
+}
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.panel-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel-subtitle {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.panel-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.company-info {
+  display: grid;
+  grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.company-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.company-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.company-meta {
+  font-size: 12px;
+  color: #9ca3af;
+}
+.company-tagline {
+  font-size: 12px;
+}
+.company-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+}
+.kpi {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(15,23,42,0.9);
+  border: 1px solid rgba(55,65,81,0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kpi-label {
+  color: #9ca3af;
+}
+.kpi-value {
+  font-weight: 600;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.filter-label {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.filter-select,
+.filter-reset {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(75,85,99,0.9);
+  background: rgba(15,23,42,0.9);
+  color: #e5e7eb;
+  font-size: 12px;
+}
+.filter-select {
+  appearance: none;
+}
+.filter-reset {
+  cursor: pointer;
+}
+.filter-reset:hover {
+  background: rgba(30,64,175,0.9);
+  border-color: #3b82f6;
+}
+.filter-reset:active {
+  transform: translateY(1px);
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stat-card {
+  padding: 8px 9px;
+  border-radius: 12px;
+  background: radial-gradient(circle at top,rgba(30,64,175,0.3),rgba(15,23,42,0.9));
+  border: 1px solid rgba(55,65,81,0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-label {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.stat-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+.stat-meta {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1.2fr);
+  gap: 10px;
+}
+.chart-large {
+  margin-top: 10px;
+}
+.chart-card {
+  background: rgba(15,23,42,0.9);
+  border-radius: 14px;
+  border: 1px solid rgba(55,65,81,0.9);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.chart-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e5e7eb;
+}
+.chart-subtitle {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.chart-body {
+  width: 100%;
+  height: 220px;
+}
+.chart-body-large {
+  height: 260px;
+}
+.positions-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.positions-meta {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.positions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.positions-list::-webkit-scrollbar {
+  width: 6px;
+}
+.positions-list::-webkit-scrollbar-thumb {
+  background-color: rgba(75,85,99,0.9);
+  border-radius: 999px;
+}
+.position-card {
+  border-radius: 14px;
+  padding: 10px 11px;
+  background: linear-gradient(to right,rgba(17,24,39,0.96),rgba(15,23,42,0.96));
+  border: 1px solid rgba(55,65,81,0.95);
+  display: grid;
+  grid-template-columns: minmax(0,2.1fr) minmax(0,1.4fr);
+  gap: 8px;
+}
+.position-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.position-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.position-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.position-tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(30,64,175,0.25);
+  border: 1px solid rgba(59,130,246,0.7);
+  color: #e5e7eb;
+}
+.position-submeta {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.position-desc {
+  font-size: 11px;
+  color: #e5e7eb;
+}
+.position-req-title {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+.position-req-list {
+  font-size: 11px;
+  color: #e5e7eb;
+  padding-left: 14px;
+  margin: 2px 0 0;
+}
+.position-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.position-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 10px;
+}
+.pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(75,85,99,0.9);
+  color: #e5e7eb;
+}
+.pill-strong {
+  border-color: rgba(248,113,113,0.9);
+  color: #fecaca;
+}
+.contact-block {
+  font-size: 11px;
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.contact-label {
+  color: #9ca3af;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+.error-message {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(127,29,29,0.4);
+  border: 1px solid rgba(248,113,113,0.9);
+  font-size: 11px;
+  color: #fee2e2;
+}
+@media (max-width: 1024px) {
+  .main-inner {
+    grid-template-columns: minmax(0,1.2fr) minmax(0,1.2fr);
+  }
+  .company-info {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width: 840px) {
+  .main-inner {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .panel {
+    padding: 14px 12px 16px;
+  }
+  .position-card {
+    grid-template-columns: minmax(0,1fr);
+  }
+  header {
+    padding-inline: 14px;
+  }
+  main {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .title {
+    font-size: 18px;
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+  .filters {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .chart-body {
+    height: 200px;
+  }
+  .chart-body-large {
+    height: 220px;
+  }
+}
+</style>
+  <!-- 加载预处理数据 JS，作为 file:// 协议运行时的首选方案 -->
+  <script src="./data/inputs/contact_data.js"></script>
+</head>
+<body>
+<div id="app" class="page">
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <h1 class="title">医疗招聘与商务合作可视化总览</h1>
+        <p class="subtitle" aria-label="基于contact文本的结构化招聘和合作数据可视化">
+          基于寻医问药相关联系人信息，聚合展示品牌、医药广告、医院营销与医生合作岗位。
+        </p>
+      </div>
+      <div class="badge-group" aria-label="页面特性标签">
+        <span class="badge">响应式布局</span>
+        <span class="badge">Vue 3 + ECharts</span>
+        <span class="badge">交互式筛选与可视分析</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="main-inner">
+      <section class="panel" aria-label="公司信息与筛选区">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">公司与人才画像</h2>
+            <p class="panel-subtitle">从合作联系人视角抽取公司的招聘与商务重点</p>
+          </div>
+        </div>
+        <div class="company-info" v-if="company">
+          <div class="company-main">
+            <div class="company-name" :aria-label="'公司名称：' + company.name">
+              {{ company.name }}
+            </div>
+            <div class="company-meta">
+              办公地址：{{ company.address }}
+            </div>
+            <p class="company-tagline">
+              聚焦互联网医疗与医药健康领域，连接用户服务、品牌媒体、医院及医生专家，构建一体化健康服务生态。
+            </p>
+          </div>
+          <div class="company-kpis" aria-label="岗位统计概览">
+            <div class="kpi">
+              <span class="kpi-label">开放岗位方向</span>
+              <span class="kpi-value">{{ stats.uniqueCategories }}</span>
+              <span class="kpi-label">覆盖客服、品牌、商务、医院与医生合作</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">合作行业维度</span>
+              <span class="kpi-value">{{ stats.uniqueIndustries }}</span>
+              <span class="kpi-label">互联网医疗、医药健康、医院渠道</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">当前展示岗位</span>
+              <span class="kpi-value">{{ stats.visiblePositions }}</span>
+              <span class="kpi-label">已按筛选条件实时更新</span>
+            </div>
+          </div>
+        </div>
+        <div class="filters" role="region" aria-label="岗位筛选条件">
+          <div class="filter">
+            <label class="filter-label" for="industry-select">合作行业</label>
+            <select id="industry-select" class="filter-select" v-model="filters.industry">
+              <option value="全部">全部行业</option>
+              <option v-for="option in industries" :key="option" :value="option">
+                {{ option }}
+              </option>
+            </select>
+          </div>
+          <div class="filter">
+            <label class="filter-label" for="category-select">岗位方向</label>
+            <select id="category-select" class="filter-select" v-model="filters.category">
+              <option value="全部">全部方向</option>
+              <option v-for="option in categories" :key="option" :value="option">
+                {{ option }}
+              </option>
+            </select>
+          </div>
+          <div class="filter">
+            <label class="filter-label" for="position-type-select">合作类型</label>
+            <select id="position-type-select" class="filter-select" v-model="filters.positionType">
+              <option value="全部">全部类型</option>
+              <option v-for="option in positionTypes" :key="option" :value="option">
+                {{ option }}
+              </option>
+            </select>
+          </div>
+          <div class="filter">
+            <label class="filter-label" for="salary-band-select">薪资范围</label>
+            <select id="salary-band-select" class="filter-select" v-model="filters.salaryBand">
+              <option value="全部">全部范围</option>
+              <option v-for="option in salaryBands" :key="option" :value="option">
+                {{ option }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="stats-row" role="region" aria-label="筛选后数据摘要">
+          <div class="stat-card">
+            <div class="stat-label">筛选后岗位数</div>
+            <div class="stat-value">{{ filteredPositions.length }}</div>
+            <div class="stat-meta">满足当前行业、方向、类型与薪资条件</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">全职岗位占比</div>
+            <div class="stat-value">{{ stats.fulltimeRatio }}%</div>
+            <div class="stat-meta">以用户服务、品牌和商务岗位为主</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">医生合作岗位占比</div>
+            <div class="stat-value">{{ stats.doctorRatio }}%</div>
+            <div class="stat-meta">聚焦三甲医生与内容创作合作</div>
+          </div>
+        </div>
+        <div class="chart-grid" role="region" aria-label="岗位数量与类型分布图表">
+          <div class="chart-card">
+            <div class="chart-title">岗位方向柱状分布</div>
+            <div class="chart-subtitle">按职位方向统计当前筛选范围内的岗位数</div>
+            <div id="barChart" class="chart-body" role="img" aria-label="按岗位方向统计的柱状图"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">合作类型与行业占比</div>
+            <div class="chart-subtitle">查看全职、合作岗位在不同行业的分布权重</div>
+            <div id="pieChart" class="chart-body" role="img" aria-label="按合作类型和行业统计的饼图"></div>
+          </div>
+        </div>
+        <div class="chart-card chart-large" role="region" aria-label="行业与薪资热力图">
+          <div class="chart-title">行业 × 薪资区间热力图</div>
+          <div class="chart-subtitle">从行业维度观察不同薪资区间的岗位密度分布</div>
+          <div id="heatmapChart" class="chart-body chart-body-large" role="img" aria-label="行业与薪资范围的热力图"></div>
+        </div>
+        <div class="error-message" v-if="errorMessage">
+          {{ errorMessage }}
+        </div>
+        <p class="sr-only" aria-live="polite">
+          当前共有 {{ filteredPositions.length }} 个岗位满足筛选条件。
+        </p>
+        <button type="button" class="filter-reset" @click="resetFilters" aria-label="重置所有筛选条件">
+          重置筛选条件
+        </button>
+        <table class="sr-only" aria-label="岗位列表文本概览">
+          <thead>
+            <tr>
+              <th scope="col">岗位名称</th>
+              <th scope="col">方向</th>
+              <th scope="col">行业</th>
+              <th scope="col">合作类型</th>
+              <th scope="col">薪资范围</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in filteredPositions" :key="'sr-' + item.id">
+              <td>{{ item.position_name }}</td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.industry }}</td>
+              <td>{{ item.position_type }}</td>
+              <td>{{ item.salary_band }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="panel" aria-label="岗位详情列表">
+        <div class="positions-header">
+          <div>
+            <h2 class="panel-title">岗位与合作机会明细</h2>
+            <p class="panel-subtitle">查看每一个岗位的职责重点、合作形式与联系方式</p>
+          </div>
+          <div class="positions-meta">
+            当前展示 {{ filteredPositions.length }} 个岗位
+          </div>
+        </div>
+        <div class="positions-list" aria-live="polite">
+          <article
+            class="position-card"
+            v-for="item in filteredPositions"
+            :key="item.id"
+            :aria-label="item.position_name + '岗位详情'"
+          >
+            <div class="position-main">
+              <div class="position-title-row">
+                <h3 class="position-name">
+                  {{ item.position_name }}
+                </h3>
+                <span class="position-tag">
+                  {{ item.title }}
+                </span>
+              </div>
+              <div class="position-submeta">
+                {{ item.company_name }} · {{ item.location }}
+              </div>
+              <p class="position-desc" v-if="item.description">
+                {{ item.description }}
+              </p>
+              <div v-if="item.requirements && item.requirements.length">
+                <div class="position-req-title">核心要求：</div>
+                <ul class="position-req-list">
+                  <li v-for="(req, index) in item.requirements" :key="item.id + '-req-' + index">
+                    {{ req }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="position-side">
+              <div class="position-tags-row" aria-label="岗位属性标签">
+                <span class="pill">{{ item.category }}</span>
+                <span class="pill">{{ item.industry }}</span>
+                <span class="pill">{{ item.position_type }}</span>
+                <span class="pill pill-strong">薪资：{{ item.salary_band }}</span>
+                <span class="pill" v-if="item.channel">渠道：{{ item.channel }}</span>
+              </div>
+              <div class="contact-block" aria-label="岗位联系方式">
+                <div v-if="item.contact_person">
+                  <span class="contact-label">联系人：</span>{{ item.contact_person }}
+                </div>
+                <div v-if="item.contact_phone">
+                  <span class="contact-label">电话：</span>{{ item.contact_phone }}
+                </div>
+                <div v-if="item.contact_email">
+                  <span class="contact-label">邮箱：</span>{{ item.contact_email }}
+                </div>
+                <div v-if="item.contact_wechat">
+                  <span class="contact-label">微信：</span>{{ item.contact_wechat }}
+                </div>
+              </div>
+            </div>
+          </article>
+          <p v-if="!filteredPositions.length">
+            当前筛选条件下暂无匹配岗位，请尝试放宽筛选范围。
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
+<script defer>
+document.addEventListener("DOMContentLoaded", function () {
+  const { createApp, ref, computed, onMounted, watch } = Vue;
+  createApp({
+    setup() {
+      const rawData = ref(null);
+      const positions = ref([]);
+      const filters = ref({
+        industry: "全部",
+        category: "全部",
+        positionType: "全部",
+        salaryBand: "全部"
+      });
+      const errorMessage = ref("");
+      let barChart;
+      let pieChart;
+      let heatmapChart;
+      const industries = computed(() => {
+        const set = new Set();
+        positions.value.forEach(p => {
+          if (p.industry) {
+            set.add(p.industry);
+          }
+        });
+        return Array.from(set);
+      });
+      const categories = computed(() => {
+        const set = new Set();
+        positions.value.forEach(p => {
+          if (p.category) {
+            set.add(p.category);
+          }
+        });
+        return Array.from(set);
+      });
+      const positionTypes = computed(() => {
+        const set = new Set();
+        positions.value.forEach(p => {
+          if (p.position_type) {
+            set.add(p.position_type);
+          }
+        });
+        return Array.from(set);
+      });
+      const salaryBands = computed(() => {
+        const set = new Set();
+        positions.value.forEach(p => {
+          if (p.salary_band) {
+            set.add(p.salary_band);
+          }
+        });
+        return Array.from(set);
+      });
+      const filteredPositions = computed(() => {
+        return positions.value.filter(p => {
+          if (filters.value.industry !== "全部" && p.industry !== filters.value.industry) {
+            return false;
+          }
+          if (filters.value.category !== "全部" && p.category !== filters.value.category) {
+            return false;
+          }
+          if (filters.value.positionType !== "全部" && p.position_type !== filters.value.positionType) {
+            return false;
+          }
+          if (filters.value.salaryBand !== "全部" && p.salary_band !== filters.value.salaryBand) {
+            return false;
+          }
+          return true;
+        });
+      });
+      const stats = computed(() => {
+        const total = positions.value.length || 1;
+        const visible = filteredPositions.value.length;
+        let fulltimeCount = 0;
+        let doctorCount = 0;
+        positions.value.forEach(p => {
+          if (p.position_type && p.position_type.indexOf("全职") !== -1) {
+            fulltimeCount += 1;
+          }
+          if (p.category && p.category.indexOf("医生") !== -1) {
+            doctorCount += 1;
+          }
+        });
+        const fullRatio = Math.round((fulltimeCount / total) * 100);
+        const doctorRatio = Math.round((doctorCount / total) * 100);
+        const uniqueCategories = new Set(positions.value.map(p => p.category)).size;
+        const uniqueIndustries = new Set(positions.value.map(p => p.industry)).size;
+        return {
+          visiblePositions: visible,
+          fulltimeRatio: fullRatio,
+          doctorRatio: doctorRatio,
+          uniqueCategories: uniqueCategories,
+          uniqueIndustries: uniqueIndustries
+        };
+      });
+      const resetFilters = () => {
+        filters.value.industry = "全部";
+        filters.value.category = "全部";
+        filters.value.positionType = "全部";
+        filters.value.salaryBand = "全部";
+      };
+      const loadData = async () => {
+        // 1. 尝试使用 JS 文件注入的全局变量 (解决 file:// 协议跨域问题)
+        if (typeof CONTACT_DATA !== "undefined" && CONTACT_DATA) {
+          rawData.value = CONTACT_DATA;
+          if (CONTACT_DATA.positions && Array.isArray(CONTACT_DATA.positions)) {
+            positions.value = CONTACT_DATA.positions;
+          }
+          return;
+        }
+
+        // 2. 如果全局变量不存在，尝试 Fetch JSON (本地服务器模式)
+        try {
+          const response = await fetch("./data/inputs/contact_structured.json", {
+            headers: {
+              "Accept": "application/json"
+            }
+          });
+          if (!response.ok) {
+            throw new Error("数据请求失败");
+          }
+          const json = await response.json();
+          rawData.value = json;
+          if (json && Array.isArray(json.positions)) {
+            positions.value = json.positions;
+          } else {
+            errorMessage.value = "contact_structured.json 格式不符合预期。";
+          }
+        } catch (e) {
+          errorMessage.value = "无法加载联系人数据。如果您是直接打开 HTML 文件，请确保目录下存在 'data/inputs/contact_data.js' 文件。";
+        }
+      };
+      const ensureCharts = () => {
+        if (!barChart) {
+          const barElement = document.getElementById("barChart");
+          if (barElement) {
+            barChart = echarts.init(barElement);
+          }
+        }
+        if (!pieChart) {
+          const pieElement = document.getElementById("pieChart");
+          if (pieElement) {
+            pieChart = echarts.init(pieElement);
+          }
+        }
+        if (!heatmapChart) {
+          const heatElement = document.getElementById("heatmapChart");
+          if (heatElement) {
+            heatmapChart = echarts.init(heatElement);
+          }
+        }
+      };
+      const buildBarOption = () => {
+        const map = new Map();
+        filteredPositions.value.forEach(p => {
+          const key = p.category || p.position_name || "未分类";
+          const current = map.get(key) || 0;
+          map.set(key, current + 1);
+        });
+        const labels = Array.from(map.keys());
+        const values = Array.from(map.values());
+        return {
+          aria: { enabled: true },
+          tooltip: { trigger: "axis" },
+          grid: { left: 40, right: 16, top: 26, bottom: 40 },
+          xAxis: {
+            type: "category",
+            data: labels,
+            axisLabel: { interval: 0, rotate: labels.length > 3 ? 20 : 0, color: "#9ca3af", fontSize: 11 },
+            axisLine: { lineStyle: { color: "#4b5563" } }
+          },
+          yAxis: {
+            type: "value",
+            minInterval: 1,
+            axisLabel: { color: "#9ca3af", fontSize: 11 },
+            splitLine: { lineStyle: { color: "rgba(31,41,55,0.7)" } }
+          },
+          series: [
+            {
+              type: "bar",
+              data: values,
+              itemStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: "#38bdf8" },
+                  { offset: 1, color: "#1d4ed8" }
+                ])
+              },
+              barWidth: "55%"
+            }
+          ]
+        };
+      };
+      const buildPieOption = () => {
+        const groups = {};
+        filteredPositions.value.forEach(p => {
+          const type = p.position_type || "未标注类型";
+          const industry = p.industry || "未标注行业";
+          const key = type + " · " + industry;
+          if (!groups[key]) {
+            groups[key] = 0;
+          }
+          groups[key] += 1;
+        });
+        const data = Object.keys(groups).map(key => {
+          return { name: key, value: groups[key] };
+        });
+        return {
+          aria: { enabled: true },
+          tooltip: {
+            trigger: "item",
+            formatter: "{b}: {c} 个 ({d}%)"
+          },
+          legend: {
+            orient: "vertical",
+            right: 4,
+            top: 18,
+            textStyle: { color: "#e5e7eb", fontSize: 11 }
+          },
+          series: [
+            {
+              type: "pie",
+              radius: ["40%", "70%"],
+              center: ["36%", "52%"],
+              avoidLabelOverlap: false,
+              itemStyle: {
+                borderRadius: 6,
+                borderColor: "#020617",
+                borderWidth: 2
+              },
+              label: {
+                show: false,
+                position: "center"
+              },
+              emphasis: {
+                label: {
+                  show: true,
+                  fontSize: 13,
+                  fontWeight: "bold"
+                }
+              },
+              labelLine: {
+                show: false
+              },
+              data: data
+            }
+          ]
+        };
+      };
+      const buildHeatmapOption = () => {
+        const industryList = Array.from(new Set(positions.value.map(p => p.industry || "未标注行业")));
+        const salaryList = Array.from(new Set(positions.value.map(p => p.salary_band || "未标注范围")));
+        const indexMapIndustry = {};
+        const indexMapSalary = {};
+        industryList.forEach((value, index) => {
+          indexMapIndustry[value] = index;
+        });
+        salaryList.forEach((value, index) => {
+          indexMapSalary[value] = index;
+        });
+        const matrix = {};
+        filteredPositions.value.forEach(p => {
+          const industry = p.industry || "未标注行业";
+          const salary = p.salary_band || "未标注范围";
+          const key = industry + "|" + salary;
+          if (!matrix[key]) {
+            matrix[key] = 0;
+          }
+          matrix[key] += 1;
+        });
+        const data = Object.keys(matrix).map(key => {
+          const parts = key.split("|");
+          const iIndex = indexMapIndustry[parts[0]];
+          const sIndex = indexMapSalary[parts[1]];
+          return [sIndex, iIndex, matrix[key]];
+        });
+        return {
+          aria: { enabled: true },
+          tooltip: {
+            position: "top",
+            formatter: function (params) {
+              const salary = salaryList[params.data[0]];
+              const industry = industryList[params.data[1]];
+              const count = params.data[2];
+              return industry + "<br/>" + salary + "： " + count + " 个岗位";
+            }
+          },
+          grid: {
+            left: 80,
+            right: 18,
+            top: 26,
+            bottom: 40
+          },
+          xAxis: {
+            type: "category",
+            data: salaryList,
+            axisLabel: { color: "#9ca3af", fontSize: 11 },
+            axisLine: { lineStyle: { color: "#4b5563" } },
+            splitArea: { show: true }
+          },
+          yAxis: {
+            type: "category",
+            data: industryList,
+            axisLabel: { color: "#9ca3af", fontSize: 11 },
+            axisLine: { lineStyle: { color: "#4b5563" } },
+            splitArea: { show: true }
+          },
+          visualMap: {
+            min: 0,
+            max: Math.max(1, filteredPositions.value.length),
+            calculable: false,
+            orient: "horizontal",
+            left: "center",
+            bottom: 4,
+            text: ["高密度", "低密度"],
+            textStyle: { color: "#e5e7eb", fontSize: 10 },
+            inRange: {
+              color: ["#0ea5e9", "#22c55e", "#f97316"]
+            }
+          },
+          series: [
+            {
+              name: "岗位密度",
+              type: "heatmap",
+              data: data,
+              label: {
+                show: false
+              },
+              emphasis: {
+                itemStyle: {
+                  shadowBlur: 8,
+                  shadowColor: "rgba(0,0,0,0.5)"
+                }
+              }
+            }
+          ]
+        };
+      };
+      const renderCharts = () => {
+        ensureCharts();
+        if (!barChart || !pieChart || !heatmapChart) {
+          return;
+        }
+        barChart.setOption(buildBarOption(), true);
+        pieChart.setOption(buildPieOption(), true);
+        heatmapChart.setOption(buildHeatmapOption(), true);
+      };
+      onMounted(async () => {
+        await loadData();
+        renderCharts();
+        window.addEventListener("resize", () => {
+          if (barChart) {
+            barChart.resize();
+          }
+          if (pieChart) {
+            pieChart.resize();
+          }
+          if (heatmapChart) {
+            heatmapChart.resize();
+          }
+        });
+      });
+      watch(filteredPositions, () => {
+        renderCharts();
+      });
+      const company = computed(() => {
+        if (rawData.value && rawData.value.company) {
+          return rawData.value.company;
+        }
+        return null;
+      });
+      return {
+        company,
+        positions,
+        filters,
+        industries,
+        categories,
+        positionTypes,
+        salaryBands,
+        filteredPositions,
+        stats,
+        resetFilters,
+        errorMessage
+      };
+    }
+  }).mount("#app");
+});
+</script>
+</body>
+</html>
+

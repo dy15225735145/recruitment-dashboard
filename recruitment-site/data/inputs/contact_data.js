@@ -1,0 +1,103 @@
+const CONTACT_DATA = {
+  "company": {
+    "name": "闻康集团股份有限公司",
+    "address": "北京市朝阳区德外大街华严北里甲1号健翔山庄C10"
+  },
+  "positions": [
+    {
+      "id": "customer_service",
+      "title": "日常联系",
+      "position_name": "用户服务专员",
+      "category": "客服与用户支持",
+      "industry": "互联网医疗",
+      "position_type": "全职",
+      "salary_band": "面议",
+      "channel": "电话/微信/邮箱",
+      "company_name": "闻康集团股份有限公司",
+      "location": "北京市朝阳区德外大街华严北里甲1号健翔山庄C10",
+      "description": "官网客服负责网站的（家庭医生、电话医生、预约转诊、有问必答、药品咨询、微信咨询等）服务的日常信息记录反馈以及投诉问题的处理等事宜。如遇到上述需要帮助的地方，请联系官网客服：4008591200",
+      "requirements": [],
+      "contact_person": null,
+      "contact_phone": "4008591200",
+      "contact_email": "wangjingying@xywy.com",
+      "contact_wechat": "xywygfkf"
+    },
+    {
+      "id": "brand_strategy",
+      "title": "品牌战略部（媒体合作、网站内容合作）",
+      "position_name": "品牌战略合作经理",
+      "category": "品牌与市场",
+      "industry": "互联网医疗",
+      "position_type": "全职",
+      "salary_band": "面议",
+      "channel": "品牌与媒体合作",
+      "company_name": "闻康集团股份有限公司",
+      "location": "北京市朝阳区德外大街华严北里甲1号健翔山庄C10",
+      "description": "负责网站与各大平台的战略合作、数据合作、运用合作、内容合作、产品拓展合作；与各大电视媒体、平面媒体、网络及非传统媒体合作、展会合作、市场公关活动等品牌推广合作；以及资讯频道的内容发布更新，欢迎各类平台、专业网站、行业媒体等与我们联系，在内容频道合作等方面建立长期合作。",
+      "requirements": [],
+      "contact_person": "郑先生",
+      "contact_phone": "18696886088",
+      "contact_email": "zhengjianfeng@xywy.com",
+      "contact_wechat": null
+    },
+    {
+      "id": "pharma_business",
+      "title": "医药广告商务合作",
+      "position_name": "医药广告商务经理",
+      "category": "商务拓展",
+      "industry": "医药健康",
+      "position_type": "全职",
+      "salary_band": "面议",
+      "channel": "医药广告与线上投放",
+      "company_name": "闻康集团股份有限公司",
+      "location": "北京市朝阳区德外大街华严北里甲1号健翔山庄C10",
+      "description": "药企（工业）等健康行业品牌宣传、药品库信息维护、科普内容制作&发布、百度搜索优化等医药行业线上互联网商务合作（不受理买药咨询）",
+      "requirements": [],
+      "contact_person": "桑树洋",
+      "contact_phone": "17301055569",
+      "contact_email": "sangshuyang@bjsygg.net",
+      "contact_wechat": null
+    },
+    {
+      "id": "hospital_marketing",
+      "title": "医院营销合作",
+      "position_name": "医院营销顾问",
+      "category": "市场与渠道",
+      "industry": "医疗机构服务",
+      "position_type": "全职",
+      "salary_band": "面议",
+      "channel": "医院广告与营销服务",
+      "company_name": "闻康集团股份有限公司",
+      "location": "北京市朝阳区德外大街华严北里甲1号健翔山庄C10",
+      "description": "提供医院广告信息咨询、广告售后服务等专业服务。",
+      "requirements": [],
+      "contact_person": "曾女士联系",
+      "contact_phone": "15116994195",
+      "contact_email": "zengying@xywy.com",
+      "contact_wechat": null
+    },
+    {
+      "id": "doctor_partner",
+      "title": "招医生合作",
+      "position_name": "签约合作医生",
+      "category": "医疗专家合作",
+      "industry": "互联网医疗",
+      "position_type": "合作/兼职",
+      "salary_band": "面议",
+      "channel": "线上医生账号与内容合作",
+      "company_name": "闻康集团股份有限公司",
+      "location": "北京市朝阳区德外大街华严北里甲1号健翔山庄C10",
+      "description": null,
+      "requirements": [
+        "三甲医院主治及以上医师（有视频科普宣传、直播宣传经验优先）",
+        "具备丰富医疗专业知识，具有短视频创作及表演才能。",
+        "期望想成为专业领域内知名的个人IP者优先",
+        "平台协助打造线上医生帐号运营（百度、抖音、快手、西瓜等平台）"
+      ],
+      "contact_person": "郑先生",
+      "contact_phone": "18696886088",
+      "contact_email": "zhengjianfeng@xywy.com",
+      "contact_wechat": null
+    }
+  ]
+};
